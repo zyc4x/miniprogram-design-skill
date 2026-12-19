@@ -16,11 +16,13 @@ mkdir -p ~/.codex/skills/miniprogram-design
 cp -R SKILL.md styles rules ~/.codex/skills/miniprogram-design/
 ```
 
-在小程序项目中新开会话，指定风格和页面。例如：
-
-> $miniprogram-design 用 Apple 风格改版账单首页。首屏突出本月结余，保留筛选和明细入口。先用同一组数据预览改版前后效果。
-
 Skill 包含[原生开发规范](rules/wechat-rules.md)和[验收规范](rules/acceptance.md)。预览默认聚焦一个代表页，需要完整验收时请明确提出。
+
+示例 prompt：
+
+```
+$miniprogram-design 使用 deepseek 风格生成三版不同设计的 ui 效果图给我看看，每一版都有首页，账单和结算页面方便我做对比
+```
 
 ## 方式二 · 只复制 DESIGN.md
 
@@ -30,9 +32,35 @@ Skill 包含[原生开发规范](rules/wechat-rules.md)和[验收规范](rules/a
 cp -i styles/deepseek/DESIGN.md /path/to/your-project/DESIGN.md
 ```
 
-将目标路径换成你的项目路径。无需安装 Skill 或复制其他文件。在对话或项目指令里引用它：
+将目标路径换成你的项目路径。无需安装 Skill 或复制其他文件。
 
-> 先读项目根目录的 DESIGN.md，再改造新建任务页。把标题输入和提交放在一个面板里，保留原有校验。检查键盘弹起后能否提交，以及失败后草稿是否保留。
+示例 prompt：
+
+```
+根据当前的 DESIGN.md 生成三版不同设计的 ui 效果图给我看看，每一版都有首页，账单和结算页面方便我做对比
+```
+
+## 实例 · AA Bill 原版与 Codex、DeepSeek 各三版效果图对比
+
+### 实际效果
+
+每张图从左到右依次为首页、账单页和结算页。点击图片可查看大图。
+
+#### Codex 生成
+
+| 原版 · 青绿色卡片 | A 版 · 突出新建活动入口 |
+| :---: | :---: |
+| [![原版首页、账单和结算页](example/example.png)](example/example.png) | [![A 版首页、账单和结算页](example/codex-A.png)](example/codex-A.png) |
+| **B 版 · 首屏突出最近活动和我的分摊** | **C 版 · 紧凑列表，结算先看成员收支** |
+| [![B 版首页、账单和结算页](example/codex-B.png)](example/codex-B.png) | [![C 版首页、账单和结算页](example/codex-C.png)](example/codex-C.png) |
+
+#### DeepSeek 生成
+
+| 原版 · 青绿色卡片 | A 版 · 澄空，首页直接输入活动名称 |
+| :---: | :---: |
+| [![原版首页、账单和结算页](example/example.png)](example/example.png) | [![DeepSeek A 版澄空的首页、账单和结算页](example/deepseek-A-澄空.png)](example/deepseek-A-澄空.png) |
+| **B 版 · 账本，用时间线展示消费明细** | **C 版 · 任务卡，突出待收金额和转账进度** |
+| [![DeepSeek B 版账本的首页、账单和结算页](example/deepseek--B-账本.png)](example/deepseek--B-账本.png) | [![DeepSeek C 版任务卡的首页、账单和结算页](example/deepseek--C-任务卡.png)](example/deepseek--C-任务卡.png) |
 
 ## 适用范围
 
