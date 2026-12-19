@@ -4,13 +4,13 @@
 
 告诉 AI 用户打开页面后最想看什么、要完成什么操作，它就能按对应的设计规范生成效果图、编写 WXML 和 WXSS，或评审现有界面。你可以先对比几版设计，选定方向后再修改代码。
 
-[选择设计风格](#选择设计风格) · [快速开始](#快速开始) · [查看 DeepSeek 风格效果图](#效果图对比)
+[选择设计风格](#选择设计风格) · [快速开始](#快速开始) · [添加新风格](#添加新风格) · [查看 DeepSeek 风格效果图](#效果图对比)
 
 ## 选择设计风格
 
 每种风格都有一份独立的 **`DESIGN.md`**。这份 Markdown 文件在开头列出颜色、字号、间距等设计变量，正文说明如何布局页面、处理组件状态，以及如何在微信小程序中适配不同屏幕。
 
-按页面的主要任务选择风格。例如，快速记账可以用 DeepSeek 风格把输入和提交放在一起，核对多笔账单则可以用 GitHub 风格集中展示筛选项和记录状态。
+下表列出常用风格，完整目录见 [styles/](styles/)。按页面的主要任务选择风格。例如，快速记账可以用 DeepSeek 风格把输入和提交放在一起，核对多笔账单则可以用 GitHub 风格集中展示筛选项和记录状态。
 
 | 设计规范 | 适合的页面 | 设计重点 |
 | --- | --- | --- |
@@ -26,25 +26,34 @@
 
 适合在多个项目中复用，或按页面切换风格。[Skill](SKILL.md) 还包含[原生开发规范](rules/wechat-rules.md)和[验收规范](rules/acceptance.md)。
 
-在本仓库根目录执行以下命令。如果已安装同名 Skill，请先检查并备份自定义修改。
+在本仓库根目录执行以下命令。更新已有安装时，将 `skill_dir` 设为原安装目录（例如 `~/.codex/skills/miniprogram-design-skill`），先备份自定义修改，再执行复制。
 
 ```sh
-mkdir -p ~/.codex/skills/miniprogram-design
-cp -R SKILL.md styles rules ~/.codex/skills/miniprogram-design/
+skill_dir="$HOME/.codex/skills/miniprogram-design"
+mkdir -p "$skill_dir"
+cp -R SKILL.md styles rules "$skill_dir/"
 ```
 
-在小程序项目中新开 Codex 会话，输入以下提示词。
+在小程序项目中新开 Codex 会话。Skill 会从安装目录下的 `styles/*/DESIGN.md` 发现可用风格。你可以直接指定风格，未指定时优先沿用项目根目录的 `DESIGN.md`，否则根据页面任务自动选择。
+
+**查看已安装的风格并获取推荐**
+
+```text
+$miniprogram-design 列出可用风格，为需要按状态筛选的工单列表推荐一种，并说明理由。
+```
+
+**同一风格，比较不同布局**
 
 ```text
 $miniprogram-design 用 DeepSeek 风格为分账小程序生成三版不同的设计。
 每版都展示首页、账单页和结算页，使用同一组数据，方便对比。
 ```
 
-使用新增风格时，可以在提示词中直接指定 Skill 目录下的规范文件。例如，按 GitHub 风格改版工单列表。
+**同一页面，比较不同风格**
 
 ```text
-$miniprogram-design 请先读取本 Skill 目录下的 styles/github/DESIGN.md。
-按 GitHub 风格改版工单列表，保留现有筛选逻辑，突出每条工单的状态和更新时间。
+$miniprogram-design 分别用 Apple、DeepSeek 和 GitHub 风格预览账单页。
+保持账单数据和筛选状态一致，说明各版如何突出金额与明细。
 ```
 
 ### 方式二 · 直接使用 DESIGN.md
@@ -57,6 +66,28 @@ $miniprogram-design 请先读取本 Skill 目录下的 styles/github/DESIGN.md�
 ```
 
 > **预览提示**　Skill 默认先预览一个代表页。需要多页对比时，像示例一样列出页面。需要完整验收时，请在提示词中明确说明。
+
+## 添加新风格
+
+在 Skill 的 `styles/` 下新建一个目录并放入 `DESIGN.md`，无需修改 `SKILL.md` 或上方表格。目录名可直接用于点名风格。建议在文件头填写展示名和适用场景，方便自动推荐。
+
+例如，创建 `styles/ink-paper/DESIGN.md`。
+
+```markdown
+---
+name: Ink Paper
+description: 适合长文阅读、文章详情和笔记浏览。
+---
+
+正文使用深色文字和暖白背景，行高为字号的 1.7 倍。
+标题下方依次显示作者和日期，阅读操作放在文末。
+```
+
+如果使用复制安装，仓库改动不会自动同步。将新目录复制到已安装的 `styles/` 下，或重新执行上面的安装命令。新开会话后可这样验证。
+
+```text
+$miniprogram-design 用 Ink Paper 风格评审文章详情页，说明使用了哪份规范。
+```
 
 ## 效果图对比
 
@@ -80,6 +111,6 @@ $miniprogram-design 请先读取本 Skill 目录下的 styles/github/DESIGN.md�
 
 ## 说明与许可
 
-本项目独立整理了五套非官方设计规范，与所涉及的品牌及微信均无隶属关系。官网观察值与小程序适配建议在文档中分别标注。请在目标设备上复核渲染与交互。
+本项目独立整理了多套非官方设计规范，与所涉及的品牌及微信均无隶属关系。官网观察值与小程序适配建议在文档中分别标注。请在目标设备上复核渲染与交互。
 
 本项目采用 [MIT 许可证](LICENSE)。第三方商标及品牌素材归各自权利人所有。
