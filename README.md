@@ -107,6 +107,9 @@ $miniprogram-design 用 Ink Paper 风格评审文章详情页，说明使用了�
 | **B 版 · 账本，用时间线展示消费明细** | **C 版 · 任务卡，突出待收金额和转账进度** |
 | [![DeepSeek B 版账本的首页、账单和结算页](example/deepseek--B-账本.png)](example/deepseek--B-账本.png) | [![DeepSeek C 版任务卡的首页、账单和结算页](example/deepseek--C-任务卡.png)](example/deepseek--C-任务卡.png) |
 
+## 社区
+[![LINUX DO community](https://img.shields.io/badge/LINUX-DO-FFB003.svg)](https://linux.do/)
+
 ## 说明与许可
 
 本项目独立整理了多套非官方设计规范，与所涉及的品牌及微信均无隶属关系。官网观察值与小程序适配建议在文档中分别标注。请在目标设备上复核渲染与交互。
