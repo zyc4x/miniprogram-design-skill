@@ -1,8 +1,13 @@
 # Miniprogram Design Skill
 
-**为原生微信小程序提供多种设计规范**
+**一句话，为同一个原生微信小程序生成不同风格的页面。**
 
-一句话告诉 AI 想要什么风格的页面，它就能按对应的设计规范生成效果图、编写 WXML 和 WXSS，或评审现有界面。你可以先对比几版设计，选定方向后再修改代码。
+内置 15 套风格，可先对比效果图，再生成 WXML 和 WXSS，或评审已有界面。
+
+```text
+$miniprogram-design 用 Apple、DeepSeek 和 Linear 分别设计一个分账首页。
+保持活动、人数、金额和操作入口一致，放在同一个 HTML 中，支持去色对比。
+```
 
 [选择设计风格](#选择设计风格) · [快速开始](#快速开始) · [添加自定义风格](#添加自定义风格) · [查看 DeepSeek 风格效果图](#效果图对比)
 
@@ -10,7 +15,7 @@
 
 每种风格都有一份独立的 **`DESIGN.md`**。这份 Markdown 文件在开头列出颜色、字号、间距等设计变量，正文说明如何布局页面、处理组件状态，以及如何在微信小程序中适配不同屏幕。
 
-下表列出常用风格，完整目录见 [styles/](styles/)。按页面的主要任务选择风格。例如，快速记账可以用 DeepSeek 风格把输入和提交放在一起，核对多笔账单则可以用 GitHub 风格集中展示筛选项和记录状态。
+下表列出 15 套内置风格，完整目录见 [styles/](styles/)。按页面的主要任务选择风格。例如，快速记账可以用 DeepSeek 风格把输入和提交放在一起，核对多笔账单则可以用 GitHub 风格集中展示筛选项和记录状态。
 
 | 设计规范 | 适合的页面 | 设计重点 |
 | --- | --- | --- |
@@ -19,6 +24,24 @@
 | [Gemini · DESIGN.md](styles/gemini/DESIGN.md) | 对话首页、写作助手、灵感记录 | 用居中短提示和留白引导输入，提交后突出最近结果 |
 | [GitHub · DESIGN.md](styles/github/DESIGN.md) | 任务列表、工单管理、账单核对 | 将新建和筛选放在列表上方，逐行展示标题、编号、状态和时间 |
 | [Hugging Face · DESIGN.md](styles/huggingface/DESIGN.md) | 资源目录、模板库、素材搜索 | 先搜索、筛选和排序，再用两行卡片对比资源来源和属性 |
+| [Airbnb · DESIGN.md](styles/airbnb/DESIGN.md) | 旅行、活动与服务目录 | 双列封面与图下信息，窄屏改单列 |
+| [豆瓣 · DESIGN.md](styles/douban/DESIGN.md) | 书影音、兴趣记录 | 栏目计数配小封面，标题与摘要分层 |
+| [Duolingo · DESIGN.md](styles/duolingo/DESIGN.md) | 学习、打卡 | 聚焦下一步，按键与底座联动 |
+| [Gumroad · DESIGN.md](styles/gumroad/DESIGN.md) | 商品、作品目录 | 黑边框、大标题和高对比操作 |
+| [Headspace · DESIGN.md](styles/headspace/DESIGN.md) | 日常练习、习惯养成 | 暖色区域引导继续，其他选项纵排 |
+| [Linear · DESIGN.md](styles/linear/DESIGN.md) | 工作队列、协作工具 | 深色紧凑列表，编号与状态列对齐 |
+| [MUJI · DESIGN.md](styles/muji/DESIGN.md) | 生活清单、日记 | 日期先于名称，平铺条目 |
+| [Notion · DESIGN.md](styles/notion/DESIGN.md) | 文档、笔记 | 章节标题与一级缩进组织内容 |
+| [Spotify · DESIGN.md](styles/spotify/DESIGN.md) | 合集、课程 | 深色封面与连续队列，突出继续操作 |
+| [Teenage Engineering · DESIGN.md](styles/teenage-engineering/DESIGN.md) | 计数、设备、库存 | 读数与单位成组，功能键和编号列对齐 |
+
+## 2.1 稳定版
+
+[Skill](SKILL.md) 版本为 `2.1.0`，负责风格选择、预览和交付流程。独立设计文件的 `version: "2.1"` 表示结构版本，包含 18 个基础 WXSS 映射、七类页面构图和十项风格检查。更新 Skill 无需同步修改项目里的设计文件。
+
+- 明确页面和数量时一次展示。只换色时保留布局，跨风格设计可去色比较阅读顺序、分组和主操作位置。
+- 检查实际点击区域至少 44 × 44 逻辑像素，系统浅色与深色下分别检查浮层正文和按钮。单主题风格可以保持原配色。
+- [演示页](examples/demo.md)和[自动化取证示例](examples/probe.md)按需读取。HTML 模拟预览与微信实际渲染分别标注。
 
 ## 快速开始
 
@@ -31,7 +54,7 @@
 ```sh
 skill_dir="$HOME/.codex/skills/miniprogram-design"
 mkdir -p "$skill_dir"
-cp -R SKILL.md styles rules "$skill_dir/"
+cp -R SKILL.md styles rules examples "$skill_dir/"
 ```
 
 在小程序项目中新开 Codex 会话。Skill 会从安装目录下的 `styles/*/DESIGN.md` 发现可用风格。你可以直接指定风格，未指定时优先沿用项目根目录的 `DESIGN.md`，否则根据页面任务自动选择。
@@ -71,23 +94,15 @@ $miniprogram-design 分别用 Apple、DeepSeek 和 GitHub 风格预览账单页�
 
 在 Skill 的 `styles/` 下新建一个目录并放入 `DESIGN.md`，无需修改 `SKILL.md`。
 
-例如，创建 `styles/ink-paper/DESIGN.md`。
-
-```markdown
----
-name: Ink Paper
-description: 适合长文阅读、文章详情和笔记浏览。
----
-
-正文使用深色文字和暖白背景，行高为字号的 1.7 倍。
-标题下方依次显示作者和日期，阅读操作放在文末。
-```
+建议从最接近目标的规范复制一份，例如将 [DeepSeek](styles/deepseek/DESIGN.md) 复制到 `styles/ink-paper/DESIGN.md`。更新名称、来源、主题、变量及 A–F 各节，保留当前结构和映射。按真实任务定义阅读顺序、组件形态与操作路径，去色后再与原风格比较。
 
 ```text
-$miniprogram-design 用 Ink Paper 风格评审文章详情页，说明使用了哪份规范。
+$miniprogram-design 用 ink-paper 风格评审文章详情页，说明使用了哪份规范。
 ```
 
 ## 效果图对比
+
+以下历史示例用于比较布局，不代表 2.1 的真机验收结果。
 
 以下是 **AA Bill 分账小程序**的原版，以及 Codex 和 DeepSeek 按 DeepSeek 风格各自生成的三版设计。每张图从左到右依次为**首页、账单页、结算页**，点击可查看大图。
 

@@ -2,13 +2,13 @@
 
 ## 按任务选择验证范围
 
-- **设计预览（默认）** 默认只做一个代表页、一个当前窗口、一组同数据的新旧对照。展示后等待用户确认方向，再扩展页面并仅检查受影响的核心操作。仅在明确要求完整验收时执行五档、异常矩阵、真机和回归。明确缺陷只做局部修复和一次定向复验，仍失败或环境不可用就记录并停止，不自动重试。
+- **设计预览（默认）** 一次交付指定页面与方案。未指定范围时先用一个代表页、一个当前窗口、同数据对照，确认后再扩展。模拟图标明非小程序实际渲染。仅在明确要求完整验收时执行五档、异常矩阵、真机和回归。明确缺陷只做局部修复和一次定向复验，仍失败或环境不可用就记录并停止，不自动重试。
 - **功能检查（方向确认后）** 用隔离数据走通受影响的核心路径，核对业务结果、输入校验和错误恢复。记录路径、结果和问题即可。
 - **完整验收（显式要求）** 执行下方 QA 清单。多模型重复实验另行指定。
 
 ### 设计评审
 
-去色后对照首屏，指出构图、组件结构、信息优先级和操作路径发生的具体变化，说明如何服务主任务。检查风格辨识度及跨页一致性，未展开的页面标为待确认。仅换色、字体、圆角或间距不能通过完整设计评审。 优先复用同数据、同环境、原版未变的截图。新版允许主动改变几何和像素，设计对照不作回归判定。无实测时标明未验证。
+换色和局部任务仅核对指定变化及其他部分保持不变。完整改版或同风格多方案才去色对照首屏，指出构图、组件结构、信息优先级和操作路径发生的具体变化，说明如何服务主任务。检查风格辨识度及跨页一致性，未展开的页面标为待确认。仅换色、字体、圆角或间距不能通过完整设计评审。 优先复用同数据、同环境、原版未变的截图。新版允许主动改变几何和像素，设计对照不作回归判定。无实测时标明未验证。
 
 ## 完整验收清单
 
@@ -60,7 +60,7 @@ const missing = { id: 101 }
 | UI-01a | 长串和卡片 | 全 | 遍历首尾屏 | 父内容边与子外边 | 非预期越界数=0 | 0 | 矩形与全屏图 | 修盒模型及收缩 |
 | UI-01b SHOULD | 同一对齐组 | 全 | 比较对应边 | 边线坐标 | 绝对偏差≤1px | 已含1px | 标线图 | 统一布局基准 |
 | UI-02 | 导航和底栏可见 | 全 | 回到页面、改变窗口、滚到底 | 胶囊、返回、标题、末项 | 非预期遮挡数=0，末项能点 | 0 | 前后矩形及点击录像 | 重算占位与安全区 |
-| UI-03a SHOULD | 可操作控件 | 全 | 点四边内侧及中心 | 实际命中区 | 宽高各≥44px，误触邻项=0 | 0 | 命中边界及事件日志 | 扩热区并分离 |
+| UI-03a | 可操作控件 | 全 | 点四边内侧及中心 | 实际命中区 | 宽高各≥44px，误触邻项=0 | 0 | 命中边界及事件日志 | 扩热区并分离 |
 | UI-03b | 正常、按压、禁用、加载 | 全 | 按住释放并连点 | 外观、事件与写入 | 有反馈，禁用新增写入=0，单次有效提交写入=1 | 0 | 状态图及请求日志 | 校正按钮和提交锁 |
 | UI-04a | 50汉字、80英文、中英混排 | 全 | 放大字号并查看全文 | 正文与操作 | 关键截断数=0，允许省略项全文可达 | 0 | 原值与展开图 | 换行或上下排 |
 | UI-04b | 大额、负值、零、缺字段 | 全 | 逐项展示 | 符号、位数、单位、回退 | 与业务格式化结果一致，误作零值=0 | 0 | 数据与显示对照 | 修格式与空值判断 |
@@ -68,66 +68,22 @@ const missing = { id: 101 }
 | UI-05b | 桩延迟后超时 | 全 | 连点提交，核对后重试成功 | 请求与结果记录 | 在途重复请求=0，最终有效写入=1 | 0 | 请求序列与数据快照 | 修锁与幂等 |
 | UI-06a | 0、1、100条 | 全 | 刷新并滚至末条 | 空态、唯一ID与末项 | 空态正确，累计可达数=0/1/100，无重复 | 0 | 首尾图与遍历日志 | 修分页及高度 |
 | UI-06b | 长弹窗或系统确认 | 全 | 拖动遮罩、滚到底、取消再确认 | 背景偏移、末项、回调 | 背景漂移=0，操作可达，取消写入=0 | 0 | 录像与偏移记录 | 锁背景并分配高度 |
+| UI-07a | 弹窗、浮层或交互状态 | 全 | 系统浅色和深色下分别打开，遍历适用状态 | 标题、正文、按钮、图标与实际合成底色 | 前景和背景成对生效，小字 ≥4.5:1，关键图标与唯一边界 ≥3:1，无不可辨内容 | 0 | 分主题截图、颜色对和最小比值，系统弹窗补设备证据 | 修正配色或透明度，原生与模拟分别复验 |
 | UI-07 | 共享组件多处引用 | 全 | 切换主题或实例 | 计算样式和相邻实例 | 意外污染数=0，映射值符合设计 | 依 VIS 项 | 样式面板与截图 | 修隔离和变量传递 |
 | QA-02a | 加载桩挂起后返回失败 | 全 | 观察加载、失败、重试成功 | 状态与列表 | 依次出现加载、错误、有效数据，无陈旧覆盖 | 0 | 序列图与日志 | 修状态切换 |
 | QA-02b | 无权限账号 | 全 | 进入并拒绝授权 | 提示与受限操作 | 泄露及越权写入=0，有恢复路径 | 0 | 脱敏截图与桩日志 | 阻断越权并复验 |
-| QA-02c | 已读取设计文件 | 全 | 按每条 VIS-* 分行执行 | 指定节点 | 引用原编号、条件与公式 | 取原文 | 目标值、实测与证据 | 缺指标标未验证，否则修复复测 |
+| QA-02c | 已读取设计文件 | 全 | 按每条 VIS-* 分行执行 | 指定节点 | 引用原编号、条件与公式，VIS-007 按样本分别记录 | 取原文 | 目标值、实测与证据 | 缺指标标未验证，否则修复复测 |
 
 按业务适用性执行，缺少某业务功能时标不适用并说明原因。环境不支持取证属于未验证。人工复核单列视觉层级、阅读节奏、焦点是否明确及动效舒适度，记录评审人、意见和截图，不代替量化检查。
 
 ## QA-03 MUST · 实际运行与取证
 
-1. 从项目根检查 project.config.json 的 miniprogramRoot、app.json、分包和页面配置，查 package.json、锁文件、已有 UI 测试、测试账号及启动文档。以下为可复用的只读探测命令，未在目标项目执行。优先使用已审核的项目脚本。
+1. 从项目根检查 project.config.json 的 miniprogramRoot、app.json、分包和页面配置，查 package.json、锁文件、已有 UI 测试、测试账号及启动文档。优先使用已审核的项目脚本。
 2. 核实开发者工具路径、登录、项目访问、截图能力和 [CLI / HTTP 调用设置](https://developers.weixin.qq.com/miniprogram/dev/devtools/auto/quick-start.html)。确认安装的 SDK 支持 [Page](https://developers.weixin.qq.com/miniprogram/dev/devtools/auto/page.html)、[Element](https://developers.weixin.qq.com/miniprogram/dev/devtools/auto/element.html) 和 [MiniProgram 截图](https://developers.weixin.qq.com/miniprogram/dev/devtools/auto/miniprogram.html)。缺依赖或权限时转人工流程，勿擅自更改安全设置。
 3. 选择档位，启动隔离项目，按正常入口访问路由。业务页在发请求前接入测试桩。等待目标状态、字体、图片和动画完成，再连续采样确认几何稳定。超时记录最后状态，禁止将等待固定时长当作就绪。
 4. 在每个状态保存原始截图、视口与节点矩形、请求和操作记录。截图不含系统键盘或原生层时补充设备截图。重复首屏、末屏、弹窗、键盘及错误状态。
 
-```sh
-node --version
-node -p "require('./package.json').scripts"
-node -p "require.resolve('miniprogram-automator')"
-```
-
-以下为可执行的 Node.js 示例，未连接开发者工具实测。仅针对开发规范中的本地演示页，在隔离项目根将其保存为 probe.cjs，设置 WX_CLI 为工具 CLI 绝对路径，运行 `node probe.cjs`。仅测单路由的一个状态，不能替代全表。SDK 截图仅适用于开发者工具模拟器。page.size() 返回可滚动页面尺寸，窗口数据按 QA-01 另取。offset 为页面绝对位置，记录滚动位置后再与视口相对矩形比较。
-
-```js
-const auto = require('miniprogram-automator')
-const fs = require('node:fs')
-async function run() {
-  if (!process.env.WX_CLI) throw new Error('请设置 WX_CLI')
-  const out = 'evidence/demo-' + Date.now()
-  fs.mkdirSync(out, { recursive: true })
-  const mp = await auto.launch({ cliPath: process.env.WX_CLI, projectPath: process.cwd() })
-  try {
-    const page = await mp.reLaunch('/pages/demo/index')
-    const title = 'X'.repeat(80)
-    await page.setData({ tab: 'list', items: [{ id: 1, title, note: '固定备注' }] })
-    let prev = '', count = 0
-    for (let i = 0; i < 40; i++) {
-      await page.waitFor(150)
-      const row = await page.$('.row')
-      const copy = await page.$('.copy')
-      if (!row || !copy || !(await copy.text()).includes(title)) {
-        count = 0
-        continue
-      }
-      const size = await row.size()
-      if (!(size.width > 0 && size.height > 0)) { count = 0; continue }
-      const sample = JSON.stringify({ size, offset: await row.offset(),
-        scrollTop: await page.scrollTop(), scrollablePage: await page.size() })
-      count = sample === prev ? count + 1 : 1
-      prev = sample
-      if (count === 3) {
-        fs.writeFileSync(out + '/rect.json', sample)
-        await mp.screenshot({ path: out + '/actual.png' })
-        return
-      }
-    }
-    throw new Error('未取得稳定的目标行')
-  } finally { await mp.close() }
-}
-run().catch(e => { console.error(e); process.exitCode = 1 })
-```
+需要探测命令或脚本时读取[自动化取证示例](../examples/probe.md)。
 
 **人工等价流程**　在工具导入隔离项目，确认引擎和基础库，编译后按路由进入。通过测试入口选择数据，逐项操作。用调试器检查节点盒模型和计算样式，在相同位置连续三次观察矩形稳定后截图；用录屏记录瞬态变化。真机在测试环境重复相同步骤，以可见区域标尺校准截图比例，保留原图与标注图。无测量依据的项标未验证。网页模拟、静态检查或编译成功均不能替代小程序实际渲染。
 

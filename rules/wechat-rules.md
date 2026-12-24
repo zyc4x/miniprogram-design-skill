@@ -6,7 +6,7 @@
 
 ## 设计决策
 
-保留业务功能、路由契约、接口、权限、校验和数据语义。按用户任务重新设计布局、组件结构、信息层级和操作路径。仅复用符合目标设计的呈现组件，优先共享业务逻辑。按设计规范说明主任务、阅读顺序、主操作和反馈。下文验证项按验收等级选用，预览只检查代表页。
+保留业务功能、路由契约、接口、权限、校验和数据语义。仅在用户明确要求改版时重新设计布局、组件结构、信息层级和操作路径。换色保持结构和路径，局部调整限定在指定组件。仅复用符合目标设计的呈现组件，优先共享业务逻辑。按设计规范说明主任务、阅读顺序、主操作和反馈。下文验证项按验收等级选用，预览覆盖指定范围，未指定时只检查代表页。
 
 ## 实现前
 
@@ -46,7 +46,7 @@
 
 **修复**　按 [button](https://developers.weixin.qq.com/miniprogram/dev/component/button.html) 保留 open-type、相应回调、form-type 和表单上下文。逐项检查实际命中的宽度、最大宽、margin、padding、行高、边框和 ::after，默认值随环境核实。用示例的局部类组合覆盖，只有确认伪元素来自默认边框时才清除。若仍被覆盖，查选择器权重、隔离和加载顺序，在本组件内提高作用域精度。整行用 full，随内容用 fit，图标用 icon 并提供可访问名称。按压用 hover-class，禁用与加载同时约束外观、原生属性和事件入口。
 
-**验证**　逐个点中心和边缘，检查普通、按下、禁用、加载、恢复以及授权拒绝与表单提交次数。项目 SHOULD 提供至少 44×44 逻辑 px 热区。
+**验证**　逐个点中心和边缘，检查普通、按下、禁用、加载、恢复以及授权拒绝与表单提交次数。本库要求实际命中容器宽高均 ≥44 逻辑 px（MUST，项目约定）。图标尺寸独立，不靠放大字形补足热区。
 
 ## UI-04 MUST · Flex 与文本
 
@@ -92,145 +92,12 @@
 
 **验证**　完整验收时在适用的方案和引用页检查最终计算值、节点矩形及相邻实例。按 [Skyline WXSS 支持表](https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/skyline/wxss.html) 单独复核选择器和属性。变量不可用时改为构建期替换或显式属性，模糊不可用时用设计指定的实色，重新测对比和边界。WebView 结果不能外推到 Skyline。
 
-## 最小演示页
+### UI-07a MUST · 浮层与状态配色
 
-在隔离的原生 WebView 空项目中放置以下文件，使用项目已有的开发者工具配置。仅用内置组件，无第三方依赖，usingComponents 为空。已有项目只合并路由，不覆盖 App 或已有配置。导航使用原生标题，页内标签切换本地面板，不改变系统 TabBar。演示只在内存中追加数据，取消保留草稿，没有真实请求或授权。
+- 自定义弹窗、底部面板、菜单及其按钮，在默认、聚焦、按下、选中、禁用、加载、错误和成功等适用状态下，成对指定文字、图标与实际底色。允许复用已确认的颜色对。透明层按叠加后的最弱位置验算，避免整层降透明度导致文字变淡。
+- 仅支持单一主题时固定该主题，跟随系统时同时切换前景与背景。HTML 预览声明对应 color-scheme，显式设置 dialog、正文和按钮配色。微信系统弹窗由宿主渲染，检查实际结果，不假设 WXSS 可以覆盖。
+- 系统浅色与深色下分别打开和切换状态，检查标题、说明、占位符、操作文字与图标。小字对比度 ≥4.5:1，唯一识别边界与关键图标 ≥3:1。缺少环境时注明未验证。
 
-### app.js
+## 按需参考
 
-```js
-App({})
-```
-
-### app.json
-
-```json
-{"pages":["pages/demo/index"],"window":{"navigationStyle":"default"}}
-```
-
-### pages/demo/index.json
-
-```json
-{"navigationBarTitleText":"条目管理","usingComponents":{}}
-```
-
-### pages/demo/index.wxml
-
-```xml
-<view class="demo">
-  <view class="tabs">
-    <button class="btn fit {{tab === 'list' ? 'selected' : ''}}" hover-class="pressed"
-      data-tab="list" bindtap="switchTab">{{tab === 'list' ? '已选：' : ''}}列表</button>
-    <button class="btn fit {{tab === 'edit' ? 'selected' : ''}}" hover-class="pressed"
-      data-tab="edit" bindtap="switchTab">{{tab === 'edit' ? '已选：' : ''}}新增</button>
-  </view>
-  <view wx:if="{{tab === 'list'}}" class="card">
-    <view wx:if="{{!items.length}}">暂无条目</view>
-    <view class="row" wx:for="{{items}}" wx:key="id">
-      <view class="copy">
-        <view>{{item.title}}</view>
-        <view class="summary">{{item.note}}</view>
-      </view>
-      <button class="btn icon" hover-class="pressed" aria-label="查看详情"
-        data-index="{{index}}" bindtap="detail">ⓘ</button>
-    </view>
-  </view>
-  <form wx:else bindsubmit="submit">
-    <view class="card">
-      <label for="title">标题（必填）</label>
-      <input id="title" name="title" class="field" placeholder="请输入标题"
-        value="{{title}}" maxlength="100" bindinput="editTitle" />
-      <label for="note">备注</label>
-      <textarea id="note" class="field memo" name="note" placeholder="可选"
-        value="{{note}}" maxlength="200" bindinput="editNote" />
-      <view wx:if="{{error}}">{{error}}</view>
-      <button class="btn full" hover-class="pressed" form-type="submit"
-        loading="{{busy}}" disabled="{{busy}}">{{busy ? '确认中' : '保存'}}</button>
-    </view>
-  </form>
-</view>
-```
-
-### pages/demo/index.js
-
-```js
-Page({
-  data: { tab: 'list', items: [{ id: 1, title: '示例条目', note: '本地数据' }],
-    title: '', note: '', error: '', busy: false },
-  switchTab(e) {
-    if (!this.data.busy) this.setData({ tab: e.currentTarget.dataset.tab })
-  },
-  editTitle(e) { this.setData({ title: e.detail.value, error: '' }) },
-  editNote(e) { this.setData({ note: e.detail.value }) },
-  detail(e) {
-    const item = this.data.items[e.currentTarget.dataset.index]
-    if (item) wx.showModal({ title: '详情', content: item.title + '\n' + item.note, showCancel: false })
-  },
-  submit(e) {
-    if (this.data.busy) return
-    const { title, note } = e.detail.value
-    if (!title.trim()) {
-      this.setData({ error: '请填写标题' })
-      return
-    }
-    this.setData({ busy: true, error: '' })
-    wx.showModal({
-      title: '保存条目', content: '确认添加到本地列表？',
-      success: res => {
-        if (!res.confirm) return
-        const items = this.data.items
-        const id = items.reduce((n, x) => Math.max(n, x.id), 0) + 1
-        this.setData({ items: items.concat({ id, title: title.trim(), note }),
-          title: '', note: '', tab: 'list' })
-      },
-      fail: () => this.setData({ error: '无法打开确认框，请重试' }),
-      complete: () => this.setData({ busy: false })
-    })
-  }
-})
-```
-
-### pages/demo/index.wxss
-
-以下变量仅为演示占位。将 space、line、surface、ink、action 分别映射到 DESIGN.md 的内容间距、分隔线、表面、正文、操作色。hit 是项目热区建议，memo 高度需随实际字体复测。示例假定 WebView 支持 WXSS 变量且已观察到默认按钮伪边框。
-
-```css
-.demo {
-  --space: 12px;
-  --line: #888;
-  --surface: #fff;
-  --ink: #222;
-  --action: #164799;
-  --hit: 44px;
-  padding: var(--space);
-  color: var(--ink);
-  background: var(--surface);
-}
-.card, .field, .demo .btn { box-sizing: border-box; }
-.card { padding: var(--space); border: 1px solid var(--line); }
-.row, .tabs { display: flex; align-items: center; flex-wrap: wrap; }
-.row { padding: var(--space) 0; }
-.copy { flex: 1; min-width: 0; word-break: break-all; }
-.summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.demo .btn {
-  display: flex; justify-content: center; align-items: center;
-  margin: 0; padding: 0 var(--space); width: auto; max-width: 100%;
-  min-height: var(--hit); min-width: var(--hit); height: auto;
-  line-height: 1.5; font-size: inherit; color: var(--action);
-  background: var(--surface); border: 1px solid var(--action);
-  border-radius: 0; white-space: normal; word-break: break-all;
-}
-.demo .btn::after { border: 0; }
-.demo .btn.full { width: 100%; }
-.demo .btn.fit { flex: 0 1 auto; }
-.demo .btn.icon { flex-shrink: 0; width: var(--hit); padding: 0; }
-.demo .btn.selected { font-weight: bold; }
-.demo .btn.pressed { opacity: .7; }
-.field {
-  width: 100%; min-height: var(--hit); padding: 0 var(--space);
-  margin-bottom: var(--space); border: 1px solid var(--line);
-}
-.memo { height: 112px; }
-```
-
-手动冒烟检查：打开列表查看详情，切到新增，提交空标题，再填标题和备注，取消一次后重新确认。预期草稿保留，成功只新增一条，返回列表可查看完整备注。使用系统弹窗展示长文本前先实测可达性，超出展示能力时改用可滚动详情页。
+[最小演示页](../examples/demo.md) 只演示原生事件和布局机制。不得照搬示例样式。页面底色与面板分开，分隔线不能替代唯一可见的输入边界。按选中风格解析变量，旧版缺少映射时从对应颜色和状态字段取值。
