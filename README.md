@@ -35,13 +35,13 @@ $miniprogram-design 用 Apple、DeepSeek 和 Linear 分别设计一个分账首�
 | [Spotify · DESIGN.md](styles/spotify/DESIGN.md) | 合集、课程 | 深色封面与连续队列，突出继续操作 |
 | [Teenage Engineering · DESIGN.md](styles/teenage-engineering/DESIGN.md) | 计数、设备、库存 | 读数与单位成组，功能键和编号列对齐 |
 
-## 2.1 稳定版
+## 当前版本
 
 [Skill](SKILL.md) 版本为 `2.1.0`，负责风格选择、预览和交付流程。独立设计文件的 `version: "2.1"` 表示结构版本，包含 18 个基础 WXSS 映射、七类页面构图和十项风格检查。更新 Skill 无需同步修改项目里的设计文件。
 
 - 明确页面和数量时一次展示。只换色时保留布局，跨风格设计可去色比较阅读顺序、分组和主操作位置。
 - 检查实际点击区域至少 44 × 44 逻辑像素，系统浅色与深色下分别检查浮层正文和按钮。单主题风格可以保持原配色。
-- [演示页](examples/demo.md)和[自动化取证示例](examples/probe.md)按需读取。HTML 模拟预览与微信实际渲染分别标注。
+- 安装只需 Skill 入口、风格库与两份公共规则。HTML 模拟预览与微信实际渲染分别标注。
 
 ## 快速开始
 
@@ -54,7 +54,7 @@ $miniprogram-design 用 Apple、DeepSeek 和 Linear 分别设计一个分账首�
 ```sh
 skill_dir="$HOME/.codex/skills/miniprogram-design"
 mkdir -p "$skill_dir"
-cp -R SKILL.md styles rules examples "$skill_dir/"
+cp -R SKILL.md styles rules "$skill_dir/"
 ```
 
 在小程序项目中新开 Codex 会话。Skill 会从安装目录下的 `styles/*/DESIGN.md` 发现可用风格。你可以直接指定风格，未指定时优先沿用项目根目录的 `DESIGN.md`，否则根据页面任务自动选择。
@@ -102,7 +102,7 @@ $miniprogram-design 用 ink-paper 风格评审文章详情页，说明使用了�
 
 ## 效果图对比
 
-以下历史示例用于比较布局，不代表 2.1 的真机验收结果。
+以下历史示例用于比较布局，不代表当前版本的真机验收结果。
 
 以下是 **AA Bill 分账小程序**的原版，以及 Codex 和 DeepSeek 按 DeepSeek 风格各自生成的三版设计。每张图从左到右依次为**首页、账单页、结算页**，点击可查看大图。
 
