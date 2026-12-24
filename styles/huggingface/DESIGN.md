@@ -1,162 +1,146 @@
 ---
-name: "Hugging Face 风格 · 微信小程序"
-version: "0.1"
-date: "2026-12-20"
+name: "Hugging Face 风格 · 原生微信小程序"
+version: "2.0"
 reference: "https://huggingface.co/models"
+date: "2026-12-20"
+language: "zh-CN"
+platform: "WeChat Mini Program"
 theme: light
-colors: {canvas: "#FFFFFF", surface: "#F9FAFB", ink: "#111827", muted: "#596373", action: "#1F2937", onAction: "#FFFFFF", link: "#1D4ED8", line: "#E5E7EB", danger: "#B42318"}
+colors:
+  canvas: "#FFFFFF"
+  surface: "#F9FAFB"
+  ink: "#111827"
+  muted: "#596373"
+  action: "#1F2937"
+  onAction: "#FFFFFF"
+  link: "#1D4ED8"
+  danger: "#B42318"
+  edge: "#E5E7EB"
 typography:
   family: 'system-ui, -apple-system, "PingFang SC", sans-serif'
-  title: {size: 18px, lineHeight: 28px, weight: 400}
-  body: {size: 14px, lineHeight: 20px, weight: 400}
-  item: {size: 16px, lineHeight: 24px, weight: 400}
-spacing: {gutter: 16px, space: 20px}
-radius: {panel: 8px, pill: 999px}
-layout: {maxWidth: 480px, columns: 1}
-components: {buttonHeight: 44px, rowMinHeight: 64px, fieldMinHeight: 44px}
-states: {pressedOpacity: 0.82, disabledOpacity: 0.5}
-motion: {feedback: 120ms}
+  title: {size: 18px, lineHeight: 28px, weight: 400, tracking: 0px}
+  body: {size: 14px, lineHeight: 20px, weight: 400, tracking: 0px}
+  item: {size: 16px, lineHeight: 24px, weight: 400, tracking: 0px}
+  meta: {size: 14px, lineHeight: 20px, weight: 400, tracking: 0px}
+  action: {size: 15px, lineHeight: 22px, weight: 500, tracking: 0px}
+  amount: {size: 18px, lineHeight: 28px, weight: 400, tracking: 0px}
+  detail: {size: 18px, lineHeight: 24px, weight: 600, tracking: 0px}
+spacing: {inset: 8px, stack: 20px, section: 24px}
+radius: {panel: 8px, button: 999px, field: 8px, pill: 999px}
+layout: {gutter: 16px, maxWidth: 480px, columns: 1}
+components:
+  panel: {border: 1px, shadow: "0px 1px 2px rgba(0,0,0,0.05)"}
+  button: {minHeight: 44px, border: 1px}
+  icon: {size: 14px, hit: 44px}
+  row: {minHeight: 64px}
+  input: {minHeight: 44px}
+  textarea: {minHeight: 96px}
+states:
+  pressed: {opacity: 0.82}
+  selected: {background: surface, text: ink}
+  disabled: {background: surface, text: muted, border: edge}
+  error: {text: danger}
+  loading: {lock: true}
+motion: {feedback: 120ms, reduced: 0ms}
+wxss:
+  "--space": spacing.inset
+  "--line": colors.edge
+  "--surface": colors.surface
+  "--ink": colors.ink
+  "--action": colors.action
+  "--hit": components.icon.hit
+  "--gutter": layout.gutter
+  "--panel-radius": radius.panel
 ---
 
-# Hugging Face · 微信小程序设计草案
+# Hugging Face · 微信小程序设计规范
 
-## A. 变量与约束
+本规范独立整理，参考 Hugging Face 的公开视觉设计，非官方规范。
 
-文件头均为【适配】值。颜色对应同名 WXSS 变量，onAction 对应 --on-action。布局用 --gutter、--space、--max、--panel-radius、--hit，分别表示外边距、组距、版心上限、面板圆角、最小触控边长。尺寸为逻辑 px。
+## A. 视觉特征
 
-MUST 必须满足，SHOULD 默认遵循，偏离时说明，MAY 可选。冲突依次保障业务和数据、微信兼容、可访问性、布局、风格、装饰。记录原规则、原因、替代设计和复验方式。
+- 首屏先给用户缩小范围的工具。资源名与总数相邻，搜索占一行，筛选和排序在下一行。少量数据可省筛选，保留名称和来源。
+- 每条资源用一张浅描边小卡，第一行是归属与名称，第二行是可对比的属性。跨卡属性顺序一致，避免大封面打断比较。
+- 详情先解释归属，再列可换行的标签和操作。等宽字只给技术标识。去掉标志后，搜索、紧密标签与两行资源卡仍构成目录。
 
-## B. 风格识别与使用边界【推导 · SHOULD】
+规则冲突时，依次保障业务正确性与数据完整性、微信平台兼容性、可访问性与交互可用性、布局稳定性、视觉风格一致性、装饰与动效。
 
-1. 首屏先给用户缩小范围的工具。资源名与总数相邻，搜索占一行，筛选和排序在下一行。少量数据可省筛选，保留名称和来源。
-2. 每条资源用一张浅描边小卡，第一行是归属与名称，第二行是可对比的属性。跨卡属性顺序一致，避免大封面打断比较。
-3. 详情先解释归属，再列可换行的标签和操作。等宽字只给技术标识。去掉标志后，搜索、紧密标签与两行资源卡仍构成目录。
+## B. 变量用法
 
-## C. 官网观察与转换
+文件头为小程序采用值，尺寸用逻辑 px。字体按 family 回退，数字优先等宽显示。生成 WXSS 时先展开映射，例如 `--space: 8px;`，不可直接写入 `spacing.inset`。
 
-H [首页](https://huggingface.co/)、M [模型列表](https://huggingface.co/models)、D [模型详情](https://huggingface.co/google-bert/bert-base-uncased)，均为英文。 2026-12-20，无头 Chrome，390×844 CSS px，浅色。矩形约到整数，字体为声明值。前两列给出样本，采用值与约束只用于小程序。
-
-|规则|元素与依据|【适配】采用值及理由|等级|
-|---|---|---|---|
-|VIS-001|【实测】H 宣传标题 36/40、700。M 页题 18/28、400，声明 Source Sans Pro。D 名称 18/22.5、600，IBM Plex Mono|采用目录页题，详情 18/24、600，技术编号回退 monospace。中文名称用系统字体。|SHOULD|
-|VIS-002|【实测】M 首卡 x16、358×62，半径 8，边框 1，浅色横向渐变，黑色 5% 阴影 0 1 2。父级 grid 间隔 20，第二卡 y347，首卡 y265|单列间隔 20，卡片保留淡影，用 #F9FAFB 到白色渐变与 #E5E7EB 边界，内距 8，最小高 64。|SHOULD|
-|VIS-003|【实测】M 搜索 358×28、胶囊，筛选 105×30、圆角 8、浅色纵向渐变。D 操作宽 358 高 30|搜索保留胶囊，筛选排序改浅底描边，写入才用深色实底白字，按钮增高便于点按。|SHOULD|
-|VIS-004|【实测】M 首卡名称 16/24，次行采样 14/17.5、oklch(0.707 0.022 261.325)。D 首标签高 28、半径 8|次行 14/20、加深为 #596373。只读标签维持 28，可点击标签扩热区，分类小图标 14。|SHOULD|
-|VIS-005|【推导】由上表按钮与导航尺寸转为触摸操作，动态状态未实测|可点击区至少 44×44，操作常显。按下透明度 0.82，禁用 0.5 并拦截事件，焦点用 link 描边，失败用 danger 与原因，成功更新原位内容。|MUST|
-|VIS-006|【推导】从上述手机容器延展到其他宽度|按 D 节单列计算，标题和金额完整，字号放大时优先增高。|MUST|
-|VIS-007|【未验证】网站动画时长|按压反馈可过渡 120ms，减少动态效果时即时切换。|MAY|
-
-正文 14/20，中英文常规字距，系统无苹方时回退 sans-serif。连续标识可在任意字符间折行，数字优先等宽数字，金额右齐，保留币种、符号和精度。白底或 surface 上采用 ink 与 muted，浅线仅分组。按钮使用不透明 action 与 onAction，避免文字跨透明图层。按 sRGB 相对亮度计算，默认按钮文字对比度约 14.68∶1，辅助字在 surface 上约 5.81∶1。
-
-## D. 响应式布局【适配 · VIS-006】
-
-固定样本「今日任务」「核对发票」。安全可用宽 W 扣除左右遮挡后，版心 C = min(480, W − 32)，居中，面板宽含边框。390 − 16 × 2 = 358。下表假设左右无遮挡、默认字号。各档均为搜索独占一行，筛选排序并排，长内容换行并纵向滚动。
-
-|窗口|官网观察|左右各|C / 面板|页题 / 行数|控件最小高|
-|---|---|---|---|---|---|
-|320×568|未测|16|288 / 288|18 / 1|44|
-|375×667|未测|16|343 / 343|18 / 1|44|
-|390×844|模型卡 358|16|358 / 358|18 / 1|44|
-|400×842|未测|16|368 / 368|18 / 1|44|
-|430×932|未测|16|398 / 398|18 / 1|44|
-
-原生导航以实际窗口为准。自定义栏按运行时安全区和胶囊矩形避让，无可靠数据则用原生栏。固定栏、TabBar、安全区与键盘只扣实际遮挡并集，窗口已缩小时避免重复上推。短屏先收留白，再折行工具，保留字号与热区。大字时横组可转纵排，聚焦后滚到字段、错误和提交均可达的位置。
-
-## E. 页面与组件【推导 · SHOULD】
-
-|页面与任务|顺序、密度和操作|
+| 场景 | 用法 |
 |---|---|
-|首页｜发现内容|左齐名称与总数 → 搜索 → 常用分类 → 最近卡片。首次无数据给创建入口，回访恢复查询，省略宣传区。|
-|列表｜比较条目|搜索 → 筛选与排序 → 匹配数 → 单列卡。紧凑两行，点整卡进入详情，长名称增高。|
-|详情｜确认对象|归属与全名 → 标签 → 编辑等操作 → 说明。左齐展开，窄屏操作纵排，无标签移除整组。|
-|表单｜维护条目|名称、归属、分类、说明顺排，已选分类可移除，末尾保存。无分类能力去掉标签行。|
-|统计｜比较分类|沿用范围筛选 → 样本总数 → 同口径分类行。数值右齐，点分类回列表，缺分母不显示百分比。|
-|个人｜查找自己的内容|身份与数量 → 已有资源分组 → 设置。中密度左齐，空分组隐藏，退出独立。|
-|空态｜重新发现|保留搜索词和筛选，结果区左齐说明并给清除条件。库为空时改为新建。|
+| 背景 | 用 canvas 承载页面，surface 区分局部内容，edge 负责边界。渐变仅限条目，筛选区保持平面。 |
+| 文字 | 正文 ink，说明 muted。目录标题 18/28，详情 18/24 加粗，名称 16/24，标识才用等宽字。 |
+| 操作 | 主按钮用 action 底配 onAction 字。链接用 link 和下划线，选中用 surface 底配 ink 字和标记。 |
+| 节奏 | 常规内距 inset 为 8，同组 stack 为 20，跨区 section 为 24。特殊组合按 D、E 节。行内金额随正文，突出汇总值时用 amount。 |
 
-### 任务示例
+静态 sRGB 对比度按相对亮度计算，ink / canvas 为 17.74，muted / surface 为 5.81，onAction / action 为 14.68，ink / surface 为 16.98。渐变、照片和透明层检查合成后最弱位置，必要时改实底。
 
-从首页进入全部任务，搜索「发票」，筛选财务分类。卡片第一行「财务 / 核对发票」，第二行给出状态和日期。点卡进入详情，点编辑修改日期，保存后返回相同筛选与排序位置。新建沿用这份表单。
+## C. 按页面目的选择构图
 
-### 组合和反馈
+仅组织已有功能。页面、字段、权限、默认值和提交行为由项目定义。按当前主目的选择下列结构，缺少相应能力时省略入口及占位。
 
-- 主区沿用 VIS-002，组间 20px。主次按钮按 VIS-003 并排，长文换行。提交中显示进度并锁定写入，缺权限说明原因。触摸和异常遵守 VIS-005。
-- 结果行最小高 64，标题与次行左齐。缺名称显示「未命名」，缺日期显示「未设置」，无有效 ID 时取消跳转并提示刷新。仅装饰摘要可省略，详情展示全文。
-- 单行输入高至少 44，多行说明至少 96。标签常显，焦点边线不改变占位。空白提交给出行内提示，校验或请求失败保留草稿并允许重试。取消时有修改才询问是否放弃。
-- 导航保留返回与短标题，长标题放正文。页内标签切换当前范围，标明选中项并可横向滚动，系统 TabBar 负责一级页面。线性图标旁保留动作名。
-- 删除使用系统确认弹窗，点明对象，取消保留原状态。缺目标禁用删除。仅已有恢复能力时提供撤销。加载时保留布局，失败在原区域重试，避免误报为空。
+| 场景 | 首屏顺序与视觉重心 | 布局取舍 |
+|---|---|---|
+| 首页 | 左齐名称与总数 → 搜索 → 常用分类 → 最近卡片。首次无数据给创建入口，回访恢复查询，省略宣传区 | 工具区先于条目 |
+| 列表 | 搜索 → 筛选与排序 → 匹配数 → 单列卡。紧凑两行，点整卡进入详情，长名称增高 | 统一卡片的字段顺序 |
+| 详情 | 归属与全名 → 标签 → 编辑等操作 → 说明。左齐展开，窄屏操作纵排，无标签移除整组 | 长标识单独换行 |
+| 表单 | 名称、归属、分类、说明顺排，已选分类可移除，末尾保存。无分类能力去掉标签行 | 表单不套目录卡 |
+| 统计 | 沿用范围筛选 → 样本总数 → 同口径分类行。数值右齐，点分类回列表，缺分母不显示百分比 | 相同口径纵向比较 |
+| 个人中心 | 身份与数量 → 已有资源分组 → 设置。中密度左齐，空分组隐藏，退出独立 | 次级入口移到分组末尾 |
+| 空状态 | 保留搜索词和筛选，结果区左齐说明并给清除条件。库为空时改为新建 | 保留查询上下文 |
 
-### 原生示例
+## D. 响应式与窗口
 
-search 按输入更新查询，filter、sort 选择范围和顺序。items 为筛选后的完整结果，分页时改用接口总数。items 每项含 id、title、meta，detail 读取 data-id 跳转。change 将输入写入 draft，submit 校验后加 busy 锁，error 为可读错误。原生组件即可。表单与列表分属不同页面，复用 page 样式。
+W 为扣除左右安全占用后的可用宽度，版心 C = min(480, max(0, W − 32))，单侧留白 (W − C) / 2。常规容器按 border-box 排版，内宽为容器宽减两侧内距和边框。卡内宽 C−18，标签可换行。筛选与排序放不下时上下排列，保持跨条目的属性顺序。
 
-```xml
-<view class="page">
-<view class="title">今日任务 · {{items.length}}</view>
-<input class="field search" aria-label="搜索任务" placeholder="搜索任务" bindinput="search"/>
-<view class="tools"><button class="tool" bindtap="filter" hover-class="pressed">筛选</button><button class="tool" bindtap="sort" hover-class="pressed">排序</button></view>
-  <button class="row" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}"
-    bindtap="detail" hover-class="pressed" disabled="{{item.id == null}}">
-    <view class="name">{{item.title || '未命名'}}</view>
-    <view class="meta">{{item.meta || '未设置'}}</view>
-  </button>
+| 窗口 | 版心宽 | 短标题字号 / 行高 / 字距 |
+|---|---|---|
+| 320×568 | 288 | 18 / 28 / 0 |
+| 375×667 | 343 | 18 / 28 / 0 |
+| 390×844 | 358 | 18 / 28 / 0 |
+| 400×842 | 368 | 18 / 28 / 0 |
+| 430×932 | 398 | 18 / 28 / 0 |
 
-</view>
-<!-- 编辑页 -->
-<view class="page">
-  <form bindsubmit="submit">
-    <label for="task">任务标题</label>
-    <view class="entry">
-      <input class="field" id="task" value="{{draft}}" bindinput="change" disabled="{{busy}}"/>
-      <button class="primary" hover-class="pressed" form-type="submit"
-        disabled="{{busy}}" loading="{{busy}}">保存</button>
-    </view>
-    <view class="error" wx:if="{{error}}">{{error}}</view>
-  </form>
-</view>
-```
+- **短屏**　可用高度不足 600 时先收装饰与留白，再把次操作移至下一行，保留热区和整页滚动。
+- **长内容**　大字时先让操作换行，再把多列改为单列并增高。英文按词换行，连续标识局部断行。金额右齐，空间不足先整体另起一行，再按组折行，保留货币、正负号、小数和单位。
+- **导航**　默认原生导航，使用 windowHeight。自定义导航用 wx.getWindowInfo 和 wx.getMenuButtonBoundingClientRect 统一窗口坐标，避开右上胶囊并保留返回热区。窗口变化后重测，数据不可靠时回退原生方案。
+- **键盘**　默认使用系统上推。导航、底栏、TabBar、安全区和键盘按实际遮挡范围去重，末字段和提交按钮均须滚动可达。
 
-```css
-.page {
-  --gutter:16px; --space:20px; --max:480px; --panel-radius:8px; --hit:44px;
-  --canvas:#FFFFFF; --surface:#F9FAFB; --ink:#111827; --muted:#596373; --line:#E5E7EB;
-  --action:#1F2937; --on-action:#FFFFFF; --link:#1D4ED8; --danger:#B42318;
-  width:calc(100% - 32px); max-width:var(--max); margin:0 auto;
-  background:var(--canvas);color:var(--ink);font:14px/20px system-ui,-apple-system,"PingFang SC",sans-serif;
-  word-break:break-all;
-}
-.title {font-size:18px;line-height:28px;font-weight:400}
-.primary,.row,.tool {box-sizing:border-box;display:block;width:auto;margin:0;min-width:44px;min-height:var(--hit);padding:12px 16px;font-size:14px;line-height:20px;border-radius:8px;white-space:normal;word-break:break-all;color:var(--ink);background:white}
-.primary::after,.row::after,.tool::after {border:0}
-.primary {background:var(--action);color:var(--on-action);font-weight:500}
-.row {width:100%;min-height:64px;text-align:left}
-.name {font-size:16px;line-height:24px}
-.meta {font-size:14px;line-height:20px;color:var(--muted)}
-.field {box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:14px}
-.entry .primary {margin-top:var(--space)}
-.error {color:var(--danger)}
-.pressed {opacity:.82}
-.primary[disabled],.row[disabled] {opacity:.5}
-.search {border-radius:999px;margin:12px 0}
-.tools {display:flex;flex-wrap:wrap}
-.tool {border:1px solid var(--line);background:var(--surface);margin-right:12px}
-.row {border:1px solid var(--line);background:linear-gradient(90deg,var(--surface),white 50%);box-shadow:0 1px 2px rgba(0,0,0,.05);margin-top:20px;padding:8px}
-.name {font-weight:400}
-```
+## E. 组件与状态
 
-变量不可用时静态展开，渐变或阴影不可用时保留实底与分隔线。示例展示默认态，焦点可通过 bindfocus 与 bindblur 切换父级边线颜色。接入前核对项目按钮默认宽度及组件隔离。
-
-## F. 评审与 AI 使用
-
-完整验收才执行下表。使用 D 节五档及固定样本，记录页面截图、节点矩形和事件结果。几何与字级允许 ±1px，最小热区不得下浮。整页回归使用同业务、同环境已批准的小程序基线，没有基线只存候选图。
-
-|规则|检查与处置|
+| 组件 | 外观与交互 |
 |---|---|
-|VIS-001、VIS-002、VIS-004|首页与列表核对页题 18/28、面板半径 8、记录行高至少 64、名称 16/24。搜索全宽，筛选排序同排，独立卡片相距 20。错位先查默认边距和盒模型。|
-|VIS-003、VIS-005|列表和表单检查热区、主色与字色。空输入、连续提交、请求失败再重试，写入不得重复，失败草稿不丢。异常查点击范围和请求锁。|
-|VIS-006|七类页面核对 D 表宽度。空数据、50 个汉字、80 个连续字母、−¥12,345,678.90、大字及键盘下无横向溢出或遮挡。异常改纵排并检查安全区。|
-|VIS-007|启用动画时检查样式声明 120ms，录屏确认无操作延迟，否则移除过渡。|
+| 面板 | 条目用 surface 到 canvas 的横向浅渐变、圆角 8、1px 边和淡影。内距 8，首行归属与名称，次行属性。 |
+| 按钮 | 主按钮最小高 44、圆角 999。次按钮用 link 文字和 canvas 底，最小高 44。长文增高，核对原生默认边框与宽度。图标 14，纯图标提供可读名称 |
+| 次入口 | 搜索用胶囊，筛选与排序采用浅底小圆角。只读标签高 28，可操作标签另扩热区。 |
+| 列表项 | 行高至少 64，主内容弹性换行，尾部操作固定，大字改上下排。仅可查看全文的次要说明允许省略，图片缺失时保留名称 |
+| 输入 | 标签常显，普通字段圆角 8。整块输入区可辨时省内框，若字段只能靠边界识别，用 muted 描边。bindfocus / bindblur 切换 2px link 焦点环。允许键盘提交时 bindconfirm 复用按钮校验与提交 |
+| 弹窗 | 短确认优先用系统弹窗。自定义宽度不超过 C，长正文单独滚动，锁背景，取消不写入 |
+| 页内标签 | 选中加文字、勾或下划线，长标签换行。系统 TabBar 沿用项目路由 |
+| 导航栏 | 自定义标题避让返回热区和胶囊，长标题可省略，正文保留全称 |
 
-人工复核去色后能否辨认 B 节所述层级，检查跨页操作的一致性。官网来源见 C 节。实际字体、精确断点、登录后页面、悬停与提交状态未验证。未运行微信开发者工具或真机，示例和跨页效果待验证。
+- 按下透明度 0.82。默认反馈 120ms，项目开启减少动效或可靠检测到该偏好时，非必要动效设为 0ms，保留即时状态变化。
+- 禁用按钮用 surface 底、muted 字和 1px edge 描边，保持外形与尺寸并阻止触发。同色面板上轮廓仍须可辨，必要时加深边线。
+- 加载锁定相关提交，失败用 danger 配文字说明并保留草稿，成功原位更新并给出文字或标记。
 
-> 按本文为现有业务设计一个代表页，保留功能、路由、权限、接口和校验。先用当前窗口和同组数据展示新旧对照，去色说明构图、组件、信息优先级和操作路径如何服务主任务。仅换肤不能通过评审。等待方向确认再扩页，未展开页标待确认。之后仅检查受影响的核心路径。明确要求完整验收时再做五档、异常矩阵、真机与回归。明确缺陷局部修复并定向复验一次，仍失败或环境不可用就记录并停止。
+## F. 风格验收
+
+只核对实际出现的组件。五档窗口见 D 节，默认字号和系统大字分别判断。尺寸允许误差 ±1 逻辑 px，最小值不得下浮。
+
+| 编号 | 检查条件与判据 |
+|---|---|
+| VIS-001 | 五档版心宽符合 C，左右等距，无非预期横滚 |
+| VIS-002 | 独占版心的四字短标题在默认字号下一行，字号与行高符合 D 表，大字可换行，不截断 |
+| VIS-003 | 资源卡高 ≥64、圆角 8、边 1、内距 8。名称与属性分行 |
+| VIS-004 | 可点击热区 ≥44×44，相邻操作边缘点击不误触 |
+| VIS-005 | 小字与实际底色对比度 ≥4.5:1，状态不只靠颜色表达 |
+| VIS-006 | 50 个汉字的正文按 14/20 排版，行高可随系统字号增大，内容无遮挡 |
+| VIS-007 | 80 个连续 X、¥99,999,999.99、负值与 0 的关键字符完整，无横向溢出 |
+| VIS-008 | 按下、选中、禁用、加载与失败可辨。连点不重复写入，失败不丢草稿 |
+| VIS-009 | 390 宽卡内宽 340，卡间 20。搜索独占一行，长筛选不横溢 |
+| VIS-010 | 单行输入高 ≥44，多行 ≥96。空态与末字段键盘开关前后，主操作均可达 |
+
+参考 [首页](https://huggingface.co/) · [模型列表](https://huggingface.co/models) · [模型详情](https://huggingface.co/google-bert/bert-base-uncased)。官网采样日期见文件头。未覆盖的页面、状态和各档尺寸为小程序适配目标。设备字体、微信导航、键盘、触控与截图回归尚未实测。

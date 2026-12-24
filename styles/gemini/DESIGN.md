@@ -1,158 +1,146 @@
 ---
-name: "Gemini 风格 · 微信小程序"
-version: "0.1"
-date: "2026-12-20"
+name: "Gemini 风格 · 原生微信小程序"
+version: "2.0"
 reference: "https://gemini.google.com/app?hl=zh-CN"
+date: "2026-12-20"
+language: "zh-CN"
+platform: "WeChat Mini Program"
 theme: light
-colors: {canvas: "#FFFFFF", surface: "#F0F4F9", ink: "#1F1F1F", muted: "#51565C", action: "#9DD2FF", onAction: "#000000", link: "#0B57D0", line: "#C4C7C5", danger: "#B42318"}
+colors:
+  canvas: "#FFFFFF"
+  surface: "#F0F4F9"
+  ink: "#1F1F1F"
+  muted: "#51565C"
+  action: "#9DD2FF"
+  onAction: "#000000"
+  link: "#0B57D0"
+  danger: "#B42318"
+  edge: "#C4C7C5"
 typography:
   family: 'system-ui, -apple-system, "PingFang SC", sans-serif'
-  title: {size: 32px, lineHeight: 48px, weight: 400}
-  body: {size: 17px, lineHeight: 26px, weight: 400}
-  item: {size: 16px, lineHeight: 24px, weight: 400}
-spacing: {gutter: 16px, space: 16px}
-radius: {panel: 32px, pill: 999px}
-layout: {maxWidth: 480px, columns: 1}
-components: {buttonHeight: 44px, rowMinHeight: 64px, fieldMinHeight: 44px}
-states: {pressedOpacity: 0.82, disabledOpacity: 0.5}
-motion: {feedback: 120ms}
+  title: {size: 32px, lineHeight: 48px, weight: 400, tracking: 0px}
+  body: {size: 17px, lineHeight: 26px, weight: 400, tracking: 0px}
+  item: {size: 16px, lineHeight: 24px, weight: 400, tracking: 0px}
+  meta: {size: 14px, lineHeight: 20px, weight: 400, tracking: 0px}
+  action: {size: 15px, lineHeight: 22px, weight: 500, tracking: 0px}
+  amount: {size: 32px, lineHeight: 48px, weight: 400, tracking: 0px}
+  detail: {size: 20px, lineHeight: 28px, weight: 500, tracking: 0px}
+spacing: {inset: 12px, stack: 16px, section: 24px}
+radius: {panel: 32px, button: 999px, field: 20px}
+layout: {gutter: 16px, maxWidth: 480px, columns: 1}
+components:
+  panel: {border: 1px, shadow: "0px 0px 20px rgba(0,0,0,0.04)"}
+  button: {minHeight: 44px, border: 1px}
+  icon: {size: 20px, hit: 44px}
+  row: {minHeight: 64px}
+  input: {minHeight: 44px}
+  textarea: {minHeight: 96px}
+states:
+  pressed: {opacity: 0.82}
+  selected: {background: canvas, text: ink}
+  disabled: {background: surface, text: muted, border: edge}
+  error: {text: danger}
+  loading: {lock: true}
+motion: {feedback: 120ms, reduced: 0ms}
+wxss:
+  "--space": spacing.inset
+  "--line": colors.edge
+  "--surface": colors.surface
+  "--ink": colors.ink
+  "--action": colors.action
+  "--hit": components.icon.hit
+  "--gutter": layout.gutter
+  "--panel-radius": radius.panel
 ---
 
-# Gemini · 微信小程序设计草案
+# Gemini · 微信小程序设计规范
 
-## A. 变量与约束
+本规范独立整理，参考 Gemini 的公开视觉设计，非官方规范。
 
-文件头均为【适配】值。颜色对应同名 WXSS 变量，onAction 对应 --on-action。布局用 --gutter、--space、--max、--panel-radius、--hit，分别表示外边距、组距、版心上限、面板圆角、最小触控边长。尺寸为逻辑 px。
+## A. 视觉特征
 
-MUST 必须满足，SHOULD 默认遵循，偏离时说明，MAY 可选。冲突依次保障业务和数据、微信兼容、可访问性、布局、风格、装饰。记录原规则、原因、替代设计和复验方式。
+- 空白首页让用户先想清要写什么。一句轻字重短题居中，下方至多一个示例，输入区独立靠下。禁止用多张推荐卡填满留白。
+- 输入是主操作。把文字和提交放到同一圆润容器，两种模式才显示切换。没有附件能力就去掉加号，保持输入起点清楚。
+- 一旦有内容，中心让给最近结果。标题移到左侧并缩小，历史用平铺行。去掉标志后仍有「短提示 → 留白 → 输入」的阅读顺序。
 
-## B. 风格识别与使用边界【推导 · SHOULD】
+规则冲突时，依次保障业务正确性与数据完整性、微信平台兼容性、可访问性与交互可用性、布局稳定性、视觉风格一致性、装饰与动效。
 
-1. 空白首页让用户先想清要写什么。一句轻字重短题居中，下方至多一个示例，输入区独立靠下。禁止用多张推荐卡填满留白。
-2. 输入是主操作。把文字和提交放到同一圆润容器，两种模式才显示切换。没有附件能力就去掉加号，保持输入起点清楚。
-3. 一旦有内容，中心让给最近结果。标题移到左侧并缩小，历史用平铺行。去掉标志后仍有「短提示 → 留白 → 输入」的阅读顺序。
+## B. 变量用法
 
-## C. 官网观察与转换
+文件头为小程序采用值，尺寸用逻辑 px。字体按 family 回退，数字优先等宽显示。生成 WXSS 时先展开映射，例如 `--space: 12px;`，不可直接写入 `spacing.inset`。
 
-中 [简体中文入口](https://gemini.google.com/app?hl=zh-CN)、英 [英文入口](https://gemini.google.com/app?hl=en)，均为未登录态。 2026-12-20，无头 Chrome，390×844 CSS px，浅色。矩形约到整数，字体为声明值。前两列给出样本，采用值与约束只用于小程序。
-
-|规则|元素与依据|【适配】采用值及理由|等级|
-|---|---|---|---|
-|VIS-001|【实测】中 h1 居中 160×48，32/48、360，声明 Google Sans Flex。英 32/38、360|中文保留 32/48，改常规 400 避免依赖可变字体。历史与详情页题用 20/28、500。|SHOULD|
-|VIS-002|【实测】中输入区 x16、358×64，白底，内距 8×12，半径 9999，黑色 4% 阴影模糊 20。英 358×80、半径 40|单行用 64 高、半径 32、内距 9×12 和 1px 线，保留淡影。多行改 20 圆角并增高，避免文字贴弧边。|SHOULD|
-|VIS-003|【实测】中登录 54×44，黑字 #9DD2FF 底。左侧工具 44×44。英登录高 36|借登录配色做浅蓝提交胶囊，黑字。次动作白底，工具图标 20，保留触控面积。|SHOULD|
-|VIS-004|【实测】中输入提示 17/26，模式按钮 54×36，选中底层白色。英模式按钮 72×48|输入留 17/26，模式组浅灰蓝底，选中白底加粗。历史标题 16/24，次行 14/20。|SHOULD|
-|VIS-005|【推导】由上表按钮与导航尺寸转为触摸操作，动态状态未实测|可点击区至少 44×44，操作常显。按下透明度 0.82，禁用 0.5 并拦截事件，焦点用 link 描边，失败用 danger 与原因，成功更新原位内容。|MUST|
-|VIS-006|【推导】从上述手机容器延展到其他宽度|按 D 节单列计算，标题和金额完整，字号放大时优先增高。|MUST|
-|VIS-007|【未验证】网站动画时长|按压反馈可过渡 120ms，减少动态效果时即时切换。|MAY|
-
-正文 17/26，中英文常规字距，系统无苹方时回退 sans-serif。连续标识可在任意字符间折行，数字优先等宽数字，金额右齐，保留币种、符号和精度。白底或 surface 上采用 ink 与 muted，浅线仅分组。按钮使用不透明 action 与 onAction，避免文字跨透明图层。按 sRGB 相对亮度计算，默认按钮文字对比度约 13.10∶1，辅助字在 surface 上约 6.71∶1。
-
-## D. 响应式布局【适配 · VIS-006】
-
-固定样本「今日任务」「核对发票」。安全可用宽 W 扣除左右遮挡后，版心 C = min(480, W − 32)，居中，面板宽含边框。390 − 16 × 2 = 358。下表假设左右无遮挡、默认字号。各档均为提示居中，输入与提交并排，长内容换行并纵向滚动。
-
-|窗口|官网观察|左右各|C / 面板|页题 / 行数|控件最小高|
-|---|---|---|---|---|---|
-|320×568|未测|16|288 / 288|32 / 1|44|
-|375×667|未测|16|343 / 343|32 / 1|44|
-|390×844|中文输入区 358|16|358 / 358|32 / 1|44|
-|400×842|未测|16|368 / 368|32 / 1|44|
-|430×932|未测|16|398 / 398|32 / 1|44|
-
-原生导航以实际窗口为准。自定义栏按运行时安全区和胶囊矩形避让，无可靠数据则用原生栏。固定栏、TabBar、安全区与键盘只扣实际遮挡并集，窗口已缩小时避免重复上推。短屏先收留白，再折行工具，保留字号与热区。大字时横组可转纵排，聚焦后滚到字段、错误和提交均可达的位置。
-
-## E. 页面与组件【推导 · SHOULD】
-
-|页面与任务|顺序、密度和操作|
+| 场景 | 用法 |
 |---|---|
-|首页｜快速记录|首次居中短题 → 示例 → 下方输入。已有数据改最近结果在上，回访恢复草稿，收起问候。|
-|列表｜找回记录|左齐日期 → 平铺短标题 → 时间。中等密度，点行继续，浏览时可收起输入区。|
-|详情｜阅读结果|左齐完整标题 → 描述 → 修改。长文直接铺开，仅可继续输入时保留底部入口。|
-|表单｜补充内容|先写核心文本，再展开已有可选字段。提交靠近输入末端，复杂表单改纵向且标签常显。|
-|统计｜看变化|周期 → 居中单个结果 → 左齐分项。低密度，切换周期就地更新，缺历史省略比较。|
-|个人｜调整偏好|左齐身份 → 逐行设置 → 退出。取消居中问候和底部输入，开关与标签同排。|
-|空态｜开始输入|短提示居中，下方一个可编辑示例，点选填入草稿。无匹配时改为清空条件。|
+| 背景 | 用 canvas 承载页面，surface 区分局部内容，edge 负责边界。浅影仅属于主输入框。 |
+| 文字 | 正文 ink，说明 muted。居中提示用 32/48，进入结果页改左齐 20/28，历史标题 16/24。浅蓝提交配黑字。 |
+| 操作 | 主按钮用 action 底配 onAction 字。链接用 link 和下划线，选中用 canvas 底配 ink 字和标记。 |
+| 节奏 | 常规内距 inset 为 12，同组 stack 为 16，跨区 section 为 24。特殊组合按 D、E 节。行内金额随正文，突出汇总值时用 amount。 |
 
-### 任务示例
+静态 sRGB 对比度按相对亮度计算，ink / canvas 为 16.48，muted / surface 为 6.71，onAction / action 为 13.10，link / surface 为 5.78。渐变、照片和透明层检查合成后最弱位置，必要时改实底。
 
-在首页输入「核对发票」，点添加后把结果放在输入区上方。点历史列表中的该行进入详情，再进入编辑表单补充说明。保存后回到详情，保留历史位置。示例只填入草稿，避免误创建。
+## C. 按页面目的选择构图
 
-### 组合和反馈
+仅组织已有功能。页面、字段、权限、默认值和提交行为由项目定义。按当前主目的选择下列结构，缺少相应能力时省略入口及占位。
 
-- 主区沿用 VIS-002，组间 16px。主次按钮按 VIS-003 并排，长文换行。提交中显示进度并锁定写入，缺权限说明原因。触摸和异常遵守 VIS-005。
-- 结果行最小高 64，标题与次行左齐。缺名称显示「未命名」，缺日期显示「未设置」，无有效 ID 时取消跳转并提示刷新。仅装饰摘要可省略，详情展示全文。
-- 单行输入高至少 44，多行说明至少 96。标签常显，焦点边线不改变占位。空白提交给出行内提示，校验或请求失败保留草稿并允许重试。取消时有修改才询问是否放弃。
-- 导航保留返回与短标题，长标题放正文。页内标签切换当前范围，标明选中项并可横向滚动，系统 TabBar 负责一级页面。线性图标旁保留动作名。
-- 删除使用系统确认弹窗，点明对象，取消保留原状态。缺目标禁用删除。仅已有恢复能力时提供撤销。加载时保留布局，失败在原区域重试，避免误报为空。
+| 场景 | 首屏顺序与视觉重心 | 布局取舍 |
+|---|---|---|
+| 首页 | 首次居中短题 → 示例 → 下方输入。已有数据改最近结果在上，回访恢复草稿，收起问候 | 只在能直接输入时显示输入面板 |
+| 列表 | 左齐日期 → 平铺短标题 → 时间。中等密度，点行继续，浏览时可收起输入区 | 平铺行让出浏览空间 |
+| 详情 | 左齐完整标题 → 描述 → 修改。长文直接铺开，仅可继续输入时保留底部入口 | 编辑按需出现 |
+| 表单 | 先写核心文本，再展开已有可选字段。提交靠近输入末端，复杂表单改纵向且标签常显 | 提交贴近最后一个字段 |
+| 统计 | 周期 → 居中单个结果 → 左齐分项。低密度，切换周期就地更新，缺历史省略比较 | 数字用普通字距 |
+| 个人中心 | 左齐身份 → 逐行设置 → 退出。取消居中问候和底部输入，开关与标签同排 | 短标题行与设置对齐 |
+| 空状态 | 短提示居中，下方一个可编辑示例，仅在已有相应能力时点选填入草稿。无匹配时改为清空条件 | 没有示例数据时只留输入 |
 
-### 原生示例
+## D. 响应式与窗口
 
-首页把表单置于历史行之后，空态用可伸缩留白将其推向可用区域下缘。示例为普通流降级版。items 每项含 id、title、meta，detail 读取 data-id 跳转。change 将输入写入 draft，submit 校验后加 busy 锁，error 为可读错误。原生组件即可。输入框的可见标签放在容器外。
+W 为扣除左右安全占用后的可用宽度，版心 C = min(480, max(0, W − 32))，单侧留白 (W − C) / 2。常规容器按 border-box 排版，内宽为容器宽减两侧内距和边框。输入面板内宽 C−26。扣除 44 的提交热区和 16 间隔，剩余不足 160 时将工具移至下一行。
 
-```xml
-<view class="page">
-<view class="start" wx:if="{{!items.length}}"><text class="title">今日任务</text></view>
-  <button class="row" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}"
-    bindtap="detail" hover-class="pressed" disabled="{{item.id == null}}">
-    <view class="name">{{item.title || '未命名'}}</view>
-    <view class="meta">{{item.meta || '未设置'}}</view>
-  </button>
+| 窗口 | 版心宽 | 短标题字号 / 行高 / 字距 |
+|---|---|---|
+| 320×568 | 288 | 32 / 48 / 0 |
+| 375×667 | 343 | 32 / 48 / 0 |
+| 390×844 | 358 | 32 / 48 / 0 |
+| 400×842 | 368 | 32 / 48 / 0 |
+| 430×932 | 398 | 32 / 48 / 0 |
 
-  <form bindsubmit="submit">
-    <label for="task">任务标题</label>
-    <view class="entry">
-      <input class="field" id="task" value="{{draft}}" bindinput="change" disabled="{{busy}}"/>
-      <button class="primary" hover-class="pressed" form-type="submit"
-        disabled="{{busy}}" loading="{{busy}}">添加</button>
-    </view>
-    <view class="error" wx:if="{{error}}">{{error}}</view>
-  </form>
-</view>
-```
+- **短屏**　可用高度不足 600 时先收装饰与留白，再把次操作移至下一行，保留热区和整页滚动。
+- **长内容**　大字时先让操作换行，再把多列改为单列并增高。英文按词换行，连续标识局部断行。金额右齐，空间不足先整体另起一行，再按组折行，保留货币、正负号、小数和单位。
+- **导航**　默认原生导航，使用 windowHeight。自定义导航用 wx.getWindowInfo 和 wx.getMenuButtonBoundingClientRect 统一窗口坐标，避开右上胶囊并保留返回热区。窗口变化后重测，数据不可靠时回退原生方案。
+- **键盘**　默认使用系统上推。导航、底栏、TabBar、安全区和键盘按实际遮挡范围去重，末字段和提交按钮均须滚动可达。
 
-```css
-.page {
-  --gutter:16px; --space:16px; --max:480px; --panel-radius:32px; --hit:44px;
-  --canvas:#FFFFFF; --surface:#F0F4F9; --ink:#1F1F1F; --muted:#51565C; --line:#C4C7C5;
-  --action:#9DD2FF; --on-action:#000000; --link:#0B57D0; --danger:#B42318;
-  width:calc(100% - 32px); max-width:var(--max); margin:0 auto;
-  background:var(--canvas);color:var(--ink);font:17px/26px system-ui,-apple-system,"PingFang SC",sans-serif;
-  word-break:break-all;
-}
-.title {font-size:32px;line-height:48px;font-weight:400}
-.primary,.row {box-sizing:border-box;display:block;width:auto;margin:0;min-width:44px;min-height:var(--hit);padding:12px 16px;font-size:14px;line-height:20px;border-radius:999px;white-space:normal;word-break:break-all;color:var(--ink);background:white}
-.primary::after,.row::after {border:0}
-.primary {background:var(--action);color:var(--on-action);font-weight:500}
-.row {width:100%;min-height:64px;text-align:left}
-.name {font-size:16px;line-height:24px}
-.meta {font-size:14px;line-height:20px;color:var(--muted)}
-.field {box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:20px;padding:0 12px;font-size:17px}
+## E. 组件与状态
 
-.error {color:var(--danger)}
-.pressed {opacity:.82}
-.primary[disabled],.row[disabled] {opacity:.5}
-.start {text-align:center;padding:64px 0}
-.entry {display:flex;align-items:center;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:32px;box-shadow:0 0 20px rgba(0,0,0,.04);background:white}
-.entry .field {flex:1;min-width:112px;border:0;padding:0 8px}
-.entry .primary {margin-left:auto}
-.row {padding:10px 0;border-radius:0}
-.name {font-weight:400}
-```
-
-变量不可用时静态展开，渐变或阴影不可用时保留实底与分隔线。示例展示默认态，焦点可通过 bindfocus 与 bindblur 切换父级边线颜色。接入前核对项目按钮默认宽度及组件隔离。
-
-## F. 评审与 AI 使用
-
-完整验收才执行下表。使用 D 节五档及固定样本，记录页面截图、节点矩形和事件结果。几何与字级允许 ±1px，最小热区不得下浮。整页回归使用同业务、同环境已批准的小程序基线，没有基线只存候选图。
-
-|规则|检查与处置|
+| 组件 | 外观与交互 |
 |---|---|
-|VIS-001、VIS-002、VIS-004|首页与列表核对页题 32/48、面板半径 32、记录行高至少 64、名称 16/24。空时标题居中，输入与提交共框，记录出现后撤掉问候。错位先查默认边距和盒模型。|
-|VIS-003、VIS-005|列表和表单检查热区、主色与字色。空输入、连续提交、请求失败再重试，写入不得重复，失败草稿不丢。异常查点击范围和请求锁。|
-|VIS-006|七类页面核对 D 表宽度。空数据、50 个汉字、80 个连续字母、−¥12,345,678.90、大字及键盘下无横向溢出或遮挡。异常改纵排并检查安全区。|
-|VIS-007|启用动画时检查样式声明 120ms，录屏确认无操作延迟，否则移除过渡。|
+| 面板 | 核心输入与提交共框，单行容器高至少 64，圆角 32，横向内距 12，纵向 9，边 1。多行圆角 20，工具可另起一行。普通输入框不沿用主输入容器的阴影。 |
+| 按钮 | 主按钮最小高 44、圆角 999。次按钮用 link 文字和 canvas 底，最小高 44。长文增高，核对原生默认边框与宽度。图标 20，纯图标提供可读名称 |
+| 次入口 | 模式选项共享浅灰蓝底，选中用白底加粗。工具与输入同排，附件等能力缺失时释放占位。 |
+| 列表项 | 行高至少 64，主内容弹性换行，尾部操作固定，大字改上下排。仅可查看全文的次要说明允许省略，图片缺失时保留名称 |
+| 输入 | 标签常显，普通字段圆角 20。整块输入区可辨时省内框，若字段只能靠边界识别，用 muted 描边。bindfocus / bindblur 切换 2px link 焦点环。允许键盘提交时 bindconfirm 复用按钮校验与提交 |
+| 弹窗 | 短确认优先用系统弹窗。自定义宽度不超过 C，长正文单独滚动，锁背景，取消不写入 |
+| 页内标签 | 选中加文字、勾或下划线，长标签换行。系统 TabBar 沿用项目路由 |
+| 导航栏 | 自定义标题避让返回热区和胶囊，长标题可省略，正文保留全称 |
 
-人工复核去色后能否辨认 B 节所述层级，检查跨页操作的一致性。官网来源见 C 节。实际字体、精确断点、登录后页面、悬停与提交状态未验证。未运行微信开发者工具或真机，示例和跨页效果待验证。
+- 按下透明度 0.82。默认反馈 120ms，项目开启减少动效或可靠检测到该偏好时，非必要动效设为 0ms，保留即时状态变化。
+- 禁用按钮用 surface 底、muted 字和 1px edge 描边，保持外形与尺寸并阻止触发。同色面板上轮廓仍须可辨，必要时加深边线。
+- 加载锁定相关提交，失败用 danger 配文字说明并保留草稿，成功原位更新并给出文字或标记。
 
-> 按本文为现有业务设计一个代表页，保留功能、路由、权限、接口和校验。先用当前窗口和同组数据展示新旧对照，去色说明构图、组件、信息优先级和操作路径如何服务主任务。仅换肤不能通过评审。等待方向确认再扩页，未展开页标待确认。之后仅检查受影响的核心路径。明确要求完整验收时再做五档、异常矩阵、真机与回归。明确缺陷局部修复并定向复验一次，仍失败或环境不可用就记录并停止。
+## F. 风格验收
+
+只核对实际出现的组件。五档窗口见 D 节，默认字号和系统大字分别判断。尺寸允许误差 ±1 逻辑 px，最小值不得下浮。
+
+| 编号 | 检查条件与判据 |
+|---|---|
+| VIS-001 | 五档版心宽符合 C，左右等距，无非预期横滚 |
+| VIS-002 | 独占版心的四字短标题在默认字号下一行，字号与行高符合 D 表，大字可换行，不截断 |
+| VIS-003 | 单行输入容器高 ≥64，圆角 32，多行改 20，历史行高 ≥64 |
+| VIS-004 | 可点击热区 ≥44×44，相邻操作边缘点击不误触 |
+| VIS-005 | 小字与实际底色对比度 ≥4.5:1，状态不只靠颜色表达 |
+| VIS-006 | 50 个汉字的正文按 17/26 排版，行高可随系统字号增大，内容无遮挡 |
+| VIS-007 | 80 个连续 X、¥99,999,999.99、负值与 0 的关键字符完整，无横向溢出 |
+| VIS-008 | 按下、选中、禁用、加载与失败可辨。连点不重复写入，失败不丢草稿 |
+| VIS-009 | 390 宽面板内宽 332，只有提交按钮时输入可用宽 272，间距 16 |
+| VIS-010 | 单行输入高 ≥44，多行 ≥96。空态与末字段键盘开关前后，主操作均可达 |
+
+参考 [简体中文入口](https://gemini.google.com/app?hl=zh-CN) · [英文入口](https://gemini.google.com/app?hl=en)。官网采样日期见文件头。未覆盖的页面、状态和各档尺寸为小程序适配目标。设备字体、微信导航、键盘、触控与截图回归尚未实测。
