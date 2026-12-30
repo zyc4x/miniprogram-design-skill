@@ -51,30 +51,20 @@ cp -R SKILL.md styles rules "$skill_dir/"
 
 ## 设计风格
 
-每种风格对应一份独立的 **`DESIGN.md`**（完整目录见 [styles/](styles/)），包含设计变量、页面构图、组件状态和微信小程序适配规则。
+每种风格对应一份独立的 **`DESIGN.md`**（完整目录见 [styles/](styles/)），包含设计变量、页面构图、组件状态和微信小程序适配规则。点击任意预览卡片或链接查看完整规范。
 
-| 设计规范 | 适合的页面 | 设计重点 |
-| --- | --- | --- |
-| [Apple · DESIGN.md](styles/apple/DESIGN.md) | 账单总览、产品展示、内容详情 | 用大标题和留白突出关键结果，下方分行展示明细 |
-| [DeepSeek · DESIGN.md](styles/deepseek/DESIGN.md) | 快速记账、任务创建、搜索 | 将输入和提交放在同一面板，用细线分隔列表项 |
-| [Gemini · DESIGN.md](styles/gemini/DESIGN.md) | 对话首页、写作助手、灵感记录 | 用居中短提示和留白引导输入，提交后突出最近结果 |
-| [GitHub · DESIGN.md](styles/github/DESIGN.md) | 任务列表、工单管理、账单核对 | 将新建和筛选放在列表上方，逐行展示标题、编号、状态和时间 |
-| [Hugging Face · DESIGN.md](styles/huggingface/DESIGN.md) | 资源目录、模板库、素材搜索 | 先搜索、筛选和排序，再用两行卡片对比资源来源和属性 |
-| [Airbnb · DESIGN.md](styles/airbnb/DESIGN.md) | 旅行、活动与服务目录 | 双列封面与图下信息，窄屏改单列 |
-| [豆瓣 · DESIGN.md](styles/douban/DESIGN.md) | 书影音、兴趣记录 | 栏目计数配小封面，标题与摘要分层 |
-| [Duolingo · DESIGN.md](styles/duolingo/DESIGN.md) | 学习、打卡 | 聚焦下一步，按键与底座联动 |
-| [Gumroad · DESIGN.md](styles/gumroad/DESIGN.md) | 商品、作品目录 | 黑边框、大标题和高对比操作 |
-| [Headspace · DESIGN.md](styles/headspace/DESIGN.md) | 日常练习、习惯养成 | 暖色区域引导继续，其他选项纵排 |
-| [Linear · DESIGN.md](styles/linear/DESIGN.md) | 工作队列、协作工具 | 深色紧凑列表，编号与状态列对齐 |
-| [MUJI · DESIGN.md](styles/muji/DESIGN.md) | 生活清单、日记 | 日期先于名称，平铺条目 |
-| [Notion · DESIGN.md](styles/notion/DESIGN.md) | 文档、笔记 | 章节标题与一级缩进组织内容 |
-| [Spotify · DESIGN.md](styles/spotify/DESIGN.md) | 合集、课程 | 深色封面与连续队列，突出继续操作 |
-| [Teenage Engineering · DESIGN.md](styles/teenage-engineering/DESIGN.md) | 计数、设备、库存 | 读数与单位成组，功能键和编号列对齐 |
-| [Anthropic · DESIGN.md](styles/anthropic/DESIGN.md) | 深度阅读、资讯、研究报告 | 暖纸宽边距、无蓝链刊物行与吸顶章节条 |
-| [Stripe · DESIGN.md](styles/stripe/DESIGN.md) | 账单结算、套餐、财务核对 | 建筑细线、上白下灰分段卡与两列指标块 |
-| [Supabase · DESIGN.md](styles/supabase/DESIGN.md) | 数据看板、后台配置、开发工具 | 深炭翡翠便当卡、内凹输入域与两列网格 |
-| [Vercel · DESIGN.md](styles/vercel/DESIGN.md) | 状态监控、运维日志、技术文档 | 纯黑零投影共边网格、反色胶囊与等宽状态 |
-| [Wise · DESIGN.md](styles/wise/DESIGN.md) | 汇率换算、报价单、费用计算器 | 大圆角计算卡、圆形图标拆解行与亮绿胶囊 |
+| 风格预览 | 风格预览 |
+| :---: | :---: |
+| [![Apple 风格预览](previews/apple.png)](styles/apple/DESIGN.md)<br>[Apple · DESIGN.md](styles/apple/DESIGN.md) · 账单总览、产品展示、内容详情 | [![DeepSeek 风格预览](previews/deepseek.png)](styles/deepseek/DESIGN.md)<br>[DeepSeek · DESIGN.md](styles/deepseek/DESIGN.md) · 快速记账、任务创建、搜索 |
+| [![Gemini 风格预览](previews/gemini.png)](styles/gemini/DESIGN.md)<br>[Gemini · DESIGN.md](styles/gemini/DESIGN.md) · 对话首页、写作助手、灵感记录 | [![GitHub 风格预览](previews/github.png)](styles/github/DESIGN.md)<br>[GitHub · DESIGN.md](styles/github/DESIGN.md) · 任务列表、工单管理、账单核对 |
+| [![Hugging Face 风格预览](previews/huggingface.png)](styles/huggingface/DESIGN.md)<br>[Hugging Face · DESIGN.md](styles/huggingface/DESIGN.md) · 资源目录、模板库、素材搜索 | [![Airbnb 风格预览](previews/airbnb.png)](styles/airbnb/DESIGN.md)<br>[Airbnb · DESIGN.md](styles/airbnb/DESIGN.md) · 旅行、活动与服务目录 |
+| [![豆瓣 风格预览](previews/douban.png)](styles/douban/DESIGN.md)<br>[豆瓣 · DESIGN.md](styles/douban/DESIGN.md) · 书影音、兴趣记录 | [![Duolingo 风格预览](previews/duolingo.png)](styles/duolingo/DESIGN.md)<br>[Duolingo · DESIGN.md](styles/duolingo/DESIGN.md) · 学习、打卡 |
+| [![Gumroad 风格预览](previews/gumroad.png)](styles/gumroad/DESIGN.md)<br>[Gumroad · DESIGN.md](styles/gumroad/DESIGN.md) · 商品、作品目录 | [![Headspace 风格预览](previews/headspace.png)](styles/headspace/DESIGN.md)<br>[Headspace · DESIGN.md](styles/headspace/DESIGN.md) · 日常练习、习惯养成 |
+| [![Linear 风格预览](previews/linear.png)](styles/linear/DESIGN.md)<br>[Linear · DESIGN.md](styles/linear/DESIGN.md) · 工作队列、协作工具 | [![MUJI 风格预览](previews/muji.png)](styles/muji/DESIGN.md)<br>[MUJI · DESIGN.md](styles/muji/DESIGN.md) · 生活清单、日记 |
+| [![Notion 风格预览](previews/notion.png)](styles/notion/DESIGN.md)<br>[Notion · DESIGN.md](styles/notion/DESIGN.md) · 文档、笔记 | [![Spotify 风格预览](previews/spotify.png)](styles/spotify/DESIGN.md)<br>[Spotify · DESIGN.md](styles/spotify/DESIGN.md) · 合集、课程 |
+| [![Teenage Engineering 风格预览](previews/teenage-engineering.png)](styles/teenage-engineering/DESIGN.md)<br>[Teenage Engineering · DESIGN.md](styles/teenage-engineering/DESIGN.md) · 计数、设备、库存 | [![Anthropic 风格预览](previews/anthropic.png)](styles/anthropic/DESIGN.md)<br>[Anthropic · DESIGN.md](styles/anthropic/DESIGN.md) · 深度阅读、资讯、研究报告 |
+| [![Stripe 风格预览](previews/stripe.png)](styles/stripe/DESIGN.md)<br>[Stripe · DESIGN.md](styles/stripe/DESIGN.md) · 账单结算、套餐、财务核对 | [![Supabase 风格预览](previews/supabase.png)](styles/supabase/DESIGN.md)<br>[Supabase · DESIGN.md](styles/supabase/DESIGN.md) · 数据看板、后台配置、开发工具 |
+| [![Vercel 风格预览](previews/vercel.png)](styles/vercel/DESIGN.md)<br>[Vercel · DESIGN.md](styles/vercel/DESIGN.md) · 状态监控、运维日志、技术文档 | [![Wise 风格预览](previews/wise.png)](styles/wise/DESIGN.md)<br>[Wise · DESIGN.md](styles/wise/DESIGN.md) · 汇率换算、报价单、费用计算器 |
 
 ## 添加自定义风格
 
