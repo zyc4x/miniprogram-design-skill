@@ -2,7 +2,7 @@
 
 **一句话，为同一个原生微信小程序生成不同风格的页面。**
 
-内置 20 套风格 · Skill `v2.1.0` · 规范结构 `v2.1`
+内置 25 套风格 · Skill `v2.1.0` · 规范结构 `v2.1`
 
 可先对比效果图，再生成 WXML 和 WXSS，或评审已有界面。
 
@@ -17,7 +17,7 @@
 
 ### 方式一 · 安装 Skill（推荐）
 
-包含 [Skill 入口](SKILL.md)、20 套风格以及[开发规范](rules/wechat-rules.md)和[验收规范](rules/acceptance.md)，安装后可在多个项目中复用。
+包含 [Skill 入口](SKILL.md)、25 套风格以及[开发规范](rules/wechat-rules.md)和[验收规范](rules/acceptance.md)，安装后可在多个项目中复用。
 
 **一键安装**（自动安装到 `.agents/skills` 并关联常用 AI 编码工具）：
 
@@ -65,6 +65,9 @@ cp -R SKILL.md styles rules "$skill_dir/"
 | [![Teenage Engineering 风格预览](previews/teenage-engineering.png)](styles/teenage-engineering/DESIGN.md)<br>[Teenage Engineering · DESIGN.md](styles/teenage-engineering/DESIGN.md) · 计数、设备、库存 | [![Anthropic 风格预览](previews/anthropic.png)](styles/anthropic/DESIGN.md)<br>[Anthropic · DESIGN.md](styles/anthropic/DESIGN.md) · 深度阅读、资讯、研究报告 |
 | [![Stripe 风格预览](previews/stripe.png)](styles/stripe/DESIGN.md)<br>[Stripe · DESIGN.md](styles/stripe/DESIGN.md) · 账单结算、套餐、财务核对 | [![Supabase 风格预览](previews/supabase.png)](styles/supabase/DESIGN.md)<br>[Supabase · DESIGN.md](styles/supabase/DESIGN.md) · 数据看板、后台配置、开发工具 |
 | [![Vercel 风格预览](previews/vercel.png)](styles/vercel/DESIGN.md)<br>[Vercel · DESIGN.md](styles/vercel/DESIGN.md) · 状态监控、运维日志、技术文档 | [![Wise 风格预览](previews/wise.png)](styles/wise/DESIGN.md)<br>[Wise · DESIGN.md](styles/wise/DESIGN.md) · 汇率换算、报价单、费用计算器 |
+| [![Slack 风格预览](previews/slack.png)](styles/slack/DESIGN.md)<br>[Slack · DESIGN.md](styles/slack/DESIGN.md) · 团队协作、工作流通知、套餐权益 | [![Cloudflare 风格预览](previews/cloudflare.png)](styles/cloudflare/DESIGN.md)<br>[Cloudflare · DESIGN.md](styles/cloudflare/DESIGN.md) · 安全防护、网络诊断、告警通知 |
+| [![IKEA 风格预览](previews/ikea.png)](styles/ikea/DESIGN.md)<br>[IKEA · DESIGN.md](styles/ikea/DESIGN.md) · 商品选品、规格目录、门店库存 | [![Figma 风格预览](previews/figma.png)](styles/figma/DESIGN.md)<br>[Figma · DESIGN.md](styles/figma/DESIGN.md) · 设计协作、模板市场、组件评审 |
+| [![Raycast 风格预览](previews/raycast.png)](styles/raycast/DESIGN.md)<br>[Raycast · DESIGN.md](styles/raycast/DESIGN.md) · 效率指令、快捷检索、更新日志 | |
 
 ## 添加自定义风格
 
